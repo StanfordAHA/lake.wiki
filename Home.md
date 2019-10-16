@@ -4,6 +4,6 @@
 
 You can view the explanation of different components of lake here!
 
-* Architecture
+* [https://github.com/StanfordAHA/lake/wiki/Architecture](Architecture)
 * Usage
 * FAQ
