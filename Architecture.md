@@ -8,6 +8,7 @@ Top level arch will be here
 Aggregator
 
 Description: SIPO
+
 Operation:
 Parameters:  word_width: number of bits in a word
              memory_width: number of bits that are stored in one memory address
