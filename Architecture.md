@@ -36,7 +36,7 @@ Current Limitations:
 * memory_width should be divisible by word_width  
 
 ### Transpose Buffer  
-Description: Organizes rows of pixels stored in addresses of SRAM into columns that can be output to registers in the interconnect.
+Description: Organizes rows of pixels stored in addresses of SRAM into columns that can be output to registers in the interconnect.  
 Operation:  PISO, using a double buffer to simultaneously store words from SRAM while outputting columns to interconnect shift registers    
 Parameters:  
 * clk
