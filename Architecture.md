@@ -71,6 +71,8 @@ Parameters:
 Inputs:
 * in_word_data  
 * num_aggregators  
+* input address access pattern  
+* output address access pattern  
 
 Outputs:  
 * out_word_data determined to be next in "optimal" order for aggregator  
