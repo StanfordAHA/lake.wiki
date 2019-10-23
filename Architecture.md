@@ -23,8 +23,8 @@ Current Limitations:
 * memory_width should be divisible by word_width  
   
 ### Transpose Buffer  
-Description:
-Operation:
+Description: 
+Operation:  
 Parameters:
 Inputs:
 Outputs:
