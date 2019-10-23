@@ -2,15 +2,28 @@
 
 Should contain some description and links to components
 
-Top level arch will be here
+Top level arch will be here  
+
+### Description of Parameters  
+* clk - system clock  
+* rst - asynchronous system reset  
+* word_width - number of bits in a word  
+* memory_width - number of bits that can be stored at an address in SRAM  
+* num_ports    
+* num_words  
+* partial_write  
+* iterator_support - maximum number of range/stride loops supported  
+* interconnect_in  
+* interconnect_out  
+* num_banks - number of memory banks  
 
 ### Aggregator  
 Description: Groups input words together and outputs a group of words that are the SRAM width to store at an address in SRAM
 Operation:  SIPO  
 Parameters:  
-* clk - system clock
-* word_width - numbers of bits in a word  
-* memory_width - numbers of bits that can be stored at an address in SRAM    
+* clk
+* word_width
+* memory_width   
 
 Inputs:  
 * input_pixels - word bits  
@@ -26,10 +39,10 @@ Current Limitations:
 Description: Organizes rows of pixels stored in addresses of SRAM into columns that can be output to registers in the interconnect.
 Operation:  PISO, using a double buffer to simultaneously store words from SRAM while outputting columns to interconnect shift registers    
 Parameters:  
-* clk - system clock
-* reset - system reset
-* word_width - numbers of bits in a word  
-* memory_width - numbers of bits that can be stored at an address in SRAM    
+* clk
+* rst
+* word_width
+* memory_width
 * interconnect_out   
 
 Inputs:  
@@ -45,5 +58,59 @@ Algorithms: N/A
 Current Limitations:  
 
 ### Reorder Buffer (Aggregator)  
+Description:
+Operation:
+Parameters:  
+* clk  
+* rst  
+* word_width  
+* memory_width  
+* num_banks  
+* interconnect_in  
+
+Inputs:
+* in_word_data  
+* num_aggregators  
+
+Outputs:  
+* out_word_data determined to be next in "optimal" order for aggregator  
+* agg_index - which aggregator to store word_data in  
+
+Algorithms:
+Current Limitations:
 
 ### Reorder Buffer (Transpose Buffer)  
+Description:  
+Operation:  
+Parameters:  
+Inputs:  
+Outputs:  
+Algorithms:  
+Current Limitations:  
+
+### Memory Storage Wrapper  
+Description:  
+Operation:  
+Parameters:  
+Inputs:  
+Outputs:  
+Algorithms:  
+Current Limitations:  
+
+### Mapping Table  
+Description:  
+Operation:  
+Parameters:  
+Inputs:  
+Outputs:  
+Algorithms:  
+Current Limitations:  
+
+### Addressing Logic  
+Description:  
+Operation:  
+Parameters:  
+Inputs:  
+Outputs:  
+Algorithms:  
+Current Limitations:  
