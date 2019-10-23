@@ -73,6 +73,9 @@ Inputs:
 * num_aggregators  
 * input address access pattern  
 * output address access pattern  
+** range  
+** stride  
+** starting addr  
 
 Outputs:  
 * out_word_data determined to be next in "optimal" order for aggregator  
