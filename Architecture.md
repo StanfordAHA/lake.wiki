@@ -8,7 +8,7 @@ _in process of being edited_
 * word_width - number of bits in a word  
 * memory_width - number of bits that can be stored at an address in SRAM  
 * num_ports - number of ports  
-* num_words - number of word  
+* num_words - number of words  
 * partial_write - boolean indicating if partial write is supported (full memory_width does not have to be written in each address)    
 * iterator_support - maximum number of range/stride loops supported  
 * interconnect_in - data from interconnect registers  
