@@ -66,20 +66,19 @@ Parameters:
 * word_width  
 * memory_width  
 * num_banks  
+* num_ports  
 * interconnect_in  
 
 Inputs:
 * in_word_data  
 * num_aggregators  
 * input address access pattern  
-* output address access pattern  
-** range  
-** stride  
-** starting addr  
+* output address access pattern: range, stride, starting addr  
 
 Outputs:  
 * out_word_data determined to be next in "optimal" order for aggregator  
 * agg_index - which aggregator to store word_data in  
+* word_index - what order to store word in one SRAM address (what index of aggregator output should this word be at to be properly stored in the optimal ordering in SRAM)
 
 Algorithms:  
 Current Limitations:  
@@ -88,13 +87,28 @@ Related Literature:
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
 ### Reorder Buffer (Transpose Buffer)  
-Description:  
+Description: Implements mapping algorithm given output access pattern to which address from SRAM to read from and which transpose buffer data consisting of (memory_width / word_width) words to input this data from SRAM to.
 Operation:  
 Parameters:  
+* clk  
+* rst  
+* word_width  
+* memory_width  
+* num_banks  
+* num_ports  
+
 Inputs:  
+* num_transpose_bufs  
+* output address access pattern: range, stride, starting addr  
+
 Outputs:  
+* data_out from SRAM read at an address determined in this module  
+* tb_index - which transpose buffer to store data_out in  
 Algorithms:  
 Current Limitations:  
+Related Literature:  
+* https://ieeexplore.ieee.org/document/7827608  
+* https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
 ### Memory Storage Wrapper  
 Description:  
