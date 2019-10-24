@@ -7,8 +7,8 @@ _in process of being edited_
 * rst - asynchronous system reset  
 * word_width - number of bits in a word  
 * memory_width - number of bits that can be stored at an address in SRAM  
-* num_ports - number of ports  
-* num_words - number of words  
+* num_ports - number of physical ports  
+* num_words - total number of words  
 * partial_write - boolean indicating if partial write is supported (full memory_width does not have to be written in each address)    
 * iterator_support - maximum number of range/stride loops supported  
 * interconnect_in - data from interconnect registers  
@@ -81,6 +81,8 @@ _in process of being edited_
 * word_index - what order to store word in one SRAM address (what index of aggregator output should this word be at to be properly stored in the optimal ordering in SRAM)
 
 **Algorithms:**  
+* agg_index and word_index (order within one word) determination for in_word_data  
+
 **Current Limitations:**  
 **Related Literature:**  
 * https://ieeexplore.ieee.org/document/7827608  
@@ -107,6 +109,8 @@ _in process of being edited_
 * tb_index - which transpose buffer to store data_out in  
 
 **Algorithms:**  
+* read address determination for data_out  
+
 **Current Limitations:**  
 **Related Literature:**  
 * https://ieeexplore.ieee.org/document/7827608  
@@ -121,6 +125,7 @@ Additional memory modules (likely same size as memory depth) can be used to keep
 * rst  
 * num_ports  
 * memory_width  
+* num_banks  
 
 **Inputs:**  
 * Read/Write signal  
@@ -129,6 +134,9 @@ Additional memory modules (likely same size as memory depth) can be used to keep
 
 **Outputs:**  
 * no explicit outputs  
+
+**Modified structures:**  
+* if conflict, mapping table includes where write data has been stored so that when there is a read to the original address, the correct data is read  
 
 **Algorithms:** Literature review has several different possibilities for implementation. - To be decided   
 **Current Limitations:**  
