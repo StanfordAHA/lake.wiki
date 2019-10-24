@@ -14,6 +14,7 @@ _in process of being edited_
 * interconnect_in  
 * interconnect_out  
 * num_banks - number of memory banks  
+* iterator_support - maximum number of nested loops supported for access pattern (to generate addresses)  
 
 ### Aggregator  
 **Description:** Groups input words together and outputs a group of words that are the SRAM width to store at an address in SRAM  
@@ -135,10 +136,13 @@ _in process of being edited_
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8741927  
 
 ### Addressing Logic  
-**Description:**  
+**Description:**  Generates address from access pattern.
 **Operation:**  
 **Parameters:**  
 **Inputs:**  
+* access pattern: range, stride, start addr  
 **Outputs:**  
-**Algorithms:**  
+* SRAM address  
+**Algorithms:** N/A  
 **Current Limitations:**  
+* cannot have more than iterator_support nested loops
