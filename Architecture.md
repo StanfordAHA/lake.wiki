@@ -85,7 +85,7 @@ _in process of being edited_
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
 ### Output Reorder Buffer (Transpose Buffer Allocation)  
-**Description:** Implements mapping algorithm given output access pattern to which address from SRAM to read from and which transpose buffer data consisting of (memory_width / word_width) words to input this data from SRAM to.
+**Description:** Implements mapping algorithm given output access pattern to which address from SRAM to read from and which transpose buffer data consisting of (memory_width / word_width) words to input this data from SRAM to.  
 **Operation:**  
 **Parameters:**  
 * clk  
