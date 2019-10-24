@@ -56,7 +56,7 @@ _in process of being edited_
 **Current Limitations:**  
 
 ### Input Reorder Buffer (Aggregator Allocation)  
-**Description:** Implements mapping algorithm given input address pattern and input word data to which aggregator the word should be passed to, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input and output access patterns.  
+**Description:** Implements mapping algorithm given input address and input word data to which aggregator the word should be passed to, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input address and output access pattern.
 **Operation:**     
 **Parameters:**  
 * clk  
@@ -70,8 +70,8 @@ _in process of being edited_
 **Inputs:**
 * in_word_data  
 * num_aggregators  
-* input address access pattern  
-* output address access pattern: range, stride, starting addr  
+* input address
+* output access pattern: range, stride, starting addr  
 
 **Outputs:**  
 * out_word_data determined to be next in "optimal" order for aggregator  
@@ -97,7 +97,7 @@ _in process of being edited_
 
 **Inputs:**  
 * num_transpose_bufs  
-* output address access pattern: range, stride, starting addr  
+* output access pattern: range, stride, starting addr  
 
 **Outputs:**  
 * data_out from SRAM read at an address determined in this module  
