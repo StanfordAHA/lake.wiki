@@ -137,12 +137,17 @@ _in process of being edited_
 
 ### Addressing Logic  
 **Description:**  Generates address from access pattern.
-**Operation:**  
+**Operation:**  Loop through range and stride to find offsets to add to start addresses to get SRAM addresses.  
 **Parameters:**  
+* iterator_support  
+
 **Inputs:**  
 * access pattern: range, stride, start addr  
+
 **Outputs:**  
 * SRAM address  
+
 **Algorithms:** N/A  
+
 **Current Limitations:**  
 * cannot have more than iterator_support nested loops
