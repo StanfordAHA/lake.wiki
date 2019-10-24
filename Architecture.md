@@ -67,6 +67,7 @@ _in process of being edited_
 * num_banks  
 * num_ports  
 * interconnect_in  
+* partial_write  
 
 **Inputs:**
 * in_word_data  
@@ -95,6 +96,7 @@ _in process of being edited_
 * memory_width  
 * num_banks  
 * num_ports  
+* partial_write  
 
 **Inputs:**  
 * num_transpose_bufs  
@@ -110,26 +112,16 @@ _in process of being edited_
 * https://ieeexplore.ieee.org/document/7827608  
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
-### Memory Storage Wrapper  
-**Description:** Similar to algorithmic memory and includes mapping table. RTL that supports virtual ports for underlying physical memory.   
-**Operation:** Literature review has several different possibilities for implementation of mapping table. - To be decided    
-**Parameters:**
+### Memory Storage Wrapper / Mapping Table  
+**Description:** Memory storage wrapper is similar to algorithmic memory and includes mapping table. Wrapper is the RTL that supports virtual ports for underlying physical memory.  
+Additional memory modules (likely same size as memory depth) can be used to keep track of data written in the case of a write conflict. This mapping table records where data in an address has actually been stored and maps the intended address to the actual address for future reads. Note that there is a linear relationship between the number of memory modules and number of write ports. Other implementations using some sort of mapping table have also been discussed.  
+**Operation:** Literature review has several different possibilities for implementation. - To be decided  
+**Parameters:**  
 * clk  
 * rst  
 * num_ports  
-**Inputs:**  
-**Outputs:**  
-**Algorithms:**  
-**Current Limitations:**  
-**Related Literature:**  
-* http://yuba.stanford.edu/~sundaes/Papers/DesignCon-AlgMem.pdf  
-* http://yuba.stanford.edu/~sundaes/Presentations/IBMSTS2013.pdf  
-* http://fpgacpu.ca/multiport/  
+* memory_width  
 
-### Mapping Table  
-**Description:** Additional memory modules (likely same size as memory depth) are used to keep track of data written in the case of a write conflict. This mapping table records where data in an address has actually been stored and maps the intended address to the actual address for future reads. Note that there is a linear relationship between the number of memory modules and number of write ports. Other implementations using some sort of mapping table have also been discussed.  
-**Operation:** Literature review has several different possibilities for implementation of mapping table. - To be decided  
-**Parameters:**  
 **Inputs:**  
 * Read/Write signal  
 * Data to be written if Write  
@@ -138,10 +130,16 @@ _in process of being edited_
 **Outputs:**  
 * no explicit outputs  
 
-**Algorithms:** Literature review has several different possibilities for implementation of mapping table. - To be decided   
+**Algorithms:** Literature review has several different possibilities for implementation. - To be decided   
 **Current Limitations:**  
 **Related Literature:**  
+Memory Storage Wrapper:  
+
+* http://yuba.stanford.edu/~sundaes/Papers/DesignCon-AlgMem.pdf  
+* http://yuba.stanford.edu/~sundaes/Presentations/IBMSTS2013.pdf  
 * https://patentimages.storage.googleapis.com/d0/4d/05/079d66ba234a10/US8266408.pdf  
+
+Mapping Table:  
 * http://fpgacpu.ca/multiport/  
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8741927  
 
