@@ -127,7 +127,13 @@ _in process of being edited_
 **Operation:**  Literature review has several different possibilities for implementation of mapping table. - To be decided  
 **Parameters:**  
 **Inputs:**  
+* Read/Write signal  
+* Data to be written if Write  
+* Address to read from / write to  
+
 **Outputs:**  
+* no explicit output  
+
 **Algorithms:** Literature review has several different possibilities for implementation of mapping table. - To be decided   
 **Current Limitations:**  
 **Related Literature:**  
@@ -136,7 +142,7 @@ _in process of being edited_
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8741927  
 
 ### Addressing Logic  
-**Description:**  Generates address from access pattern.
+**Description:**  Generates address from access pattern.  
 **Operation:**  Loop through range and stride to find offsets to add to start addresses to get SRAM addresses.  
 **Parameters:**  
 * iterator_support  
