@@ -7,12 +7,12 @@ _in process of being edited_
 * rst - asynchronous system reset  
 * word_width - number of bits in a word  
 * memory_width - number of bits that can be stored at an address in SRAM  
-* num_ports    
-* num_words  
-* partial_write  
+* num_ports - number of ports  
+* num_words - number of word  
+* partial_write - boolean indicating if partial write is supported (full memory_width does not have to be written in each address)    
 * iterator_support - maximum number of range/stride loops supported  
-* interconnect_in  
-* interconnect_out  
+* interconnect_in - data from interconnect registers  
+* interconnect_out - data to interconnect registers    
 * num_banks - number of memory banks  
 * iterator_support - maximum number of nested loops supported for access pattern (to generate addresses)  
 
@@ -111,20 +111,24 @@ _in process of being edited_
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
 ### Memory Storage Wrapper  
-**Description:** Similar to algorithmic memory   
-**Operation:**  
-**Parameters:**  
+**Description:** Similar to algorithmic memory and includes mapping table. RTL that supports virtual ports for underlying physical memory.   
+**Operation:** Literature review has several different possibilities for implementation of mapping table. - To be decided    
+**Parameters:**
+* clk  
+* rst  
+* num_ports  
 **Inputs:**  
 **Outputs:**  
 **Algorithms:**  
 **Current Limitations:**  
 **Related Literature:**  
 * http://yuba.stanford.edu/~sundaes/Papers/DesignCon-AlgMem.pdf  
+* http://yuba.stanford.edu/~sundaes/Presentations/IBMSTS2013.pdf  
 * http://fpgacpu.ca/multiport/  
 
 ### Mapping Table  
 **Description:** Additional memory modules (likely same size as memory depth) are used to keep track of data written in the case of a write conflict. This mapping table records where data in an address has actually been stored and maps the intended address to the actual address for future reads. Note that there is a linear relationship between the number of memory modules and number of write ports. Other implementations using some sort of mapping table have also been discussed.  
-**Operation:**  Literature review has several different possibilities for implementation of mapping table. - To be decided  
+**Operation:** Literature review has several different possibilities for implementation of mapping table. - To be decided  
 **Parameters:**  
 **Inputs:**  
 * Read/Write signal  
@@ -132,7 +136,7 @@ _in process of being edited_
 * Address to read from / write to  
 
 **Outputs:**  
-* no explicit output  
+* no explicit outputs  
 
 **Algorithms:** Literature review has several different possibilities for implementation of mapping table. - To be decided   
 **Current Limitations:**  
@@ -142,8 +146,8 @@ _in process of being edited_
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8741927  
 
 ### Addressing Logic  
-**Description:**  Generates address from access pattern.  
-**Operation:**  Loop through range and stride to find offsets to add to start addresses to get SRAM addresses.  
+**Description:** Generates address from access pattern.  
+**Operation:** Loop through range and stride to find offsets to add to start addresses to get SRAM addresses.  
 **Parameters:**  
 * iterator_support  
 
