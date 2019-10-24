@@ -1,8 +1,6 @@
 ## Overall Architecture
 
-Should contain some description and links to components
-
-Top level arch will be here  
+_<in process of being edited>_
 
 ### Description of Parameters  
 * clk - system clock  
