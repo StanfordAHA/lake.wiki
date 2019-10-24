@@ -119,6 +119,7 @@ _in process of being edited_
 **Current Limitations:**  
 **Related Literature:**  
 * http://yuba.stanford.edu/~sundaes/Papers/DesignCon-AlgMem.pdf  
+* http://fpgacpu.ca/multiport/  
 
 ### Mapping Table  
 **Description:**  
@@ -128,6 +129,8 @@ _in process of being edited_
 **Outputs:**  
 **Algorithms:**  
 **Current Limitations:**  
+* https://patentimages.storage.googleapis.com/d0/4d/05/079d66ba234a10/US8266408.pdf  
+* http://fpgacpu.ca/multiport/  
 
 ### Addressing Logic  
 **Description:**  
