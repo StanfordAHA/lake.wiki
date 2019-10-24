@@ -57,7 +57,7 @@ Top level arch will be here
 **Algorithms:** N/A  
 **Current Limitations:**  
 
-### Reorder Buffer (Aggregator)  
+### Input Reorder Buffer (Aggregator Allocation)  
 **Description:** Implements mapping algorithm given input address pattern and input word data to which aggregator the word should be passed to, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input and output access patterns.  
 **Operation:**     
 **Parameters:**  
@@ -81,12 +81,12 @@ Top level arch will be here
 * word_index - what order to store word in one SRAM address (what index of aggregator output should this word be at to be properly stored in the optimal ordering in SRAM)
 
 **Algorithms:**  
-Current Limitations:  
-Related Literature:  
+**Current Limitations:**  
+**Related Literature:**  
 * https://ieeexplore.ieee.org/document/7827608  
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
-### Reorder Buffer (Transpose Buffer)  
+### Output Reorder Buffer (Transpose Buffer Allocation)  
 **Description:** Implements mapping algorithm given output access pattern to which address from SRAM to read from and which transpose buffer data consisting of (memory_width / word_width) words to input this data from SRAM to.
 **Operation:**  
 **Parameters:**  
@@ -104,6 +104,7 @@ Related Literature:
 **Outputs:**  
 * data_out from SRAM read at an address determined in this module  
 * tb_index - which transpose buffer to store data_out in  
+
 **Algorithms:**  
 **Current Limitations:**  
 **Related Literature:**  
@@ -118,6 +119,8 @@ Related Literature:
 **Outputs:**  
 **Algorithms:**  
 **Current Limitations:**  
+**Related Literature:**  
+* http://yuba.stanford.edu/~sundaes/Papers/DesignCon-AlgMem.pdf  
 
 ### Mapping Table  
 **Description:**  
