@@ -17,7 +17,7 @@ _in process of being edited_
 * iterator_support - maximum number of nested loops supported for access pattern (to generate addresses)  
 
 ### Aggregator  
-**Description:** Groups input words together and outputs a group of words that are the SRAM width to store at an address in SRAM  
+**Description:** Groups input words together and outputs a group of words that are the SRAM width (memory_width / word_width) to store at an address in SRAM  
 **Operation:**  SIPO  
 **Parameters:**  
 * clk
@@ -28,7 +28,7 @@ _in process of being edited_
 * input_pixels - word bits  
 
 **Outputs:**  
-* aggregated_output - array of memory_width / word_width words to store at an address in SRAM  
+* aggregated_output - array of (memory_width / word_width) words to store at an address in SRAM  
 
 **Algorithms:**  N/A  
 **Current Limitations:**  
@@ -46,7 +46,7 @@ _in process of being edited_
 
 **Inputs:**  
 * sram_input - data read from an address in SRAM
-* valid_input - vector as long as sram_input indicating which words in sram_input need to be stored currently in the transpose buffer  
+* valid_input - vector the same length as sram_input indicating which words in sram_input need to be stored currently in the transpose buffer  
 
 **Outputs:**  
 * valid_col_pixels - column of pixels to interconnect shift registers  
