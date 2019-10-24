@@ -1,6 +1,6 @@
 ## Overall Architecture
 
-_<in process of being edited>_
+_in process of being edited_
 
 ### Description of Parameters  
 * clk - system clock  
