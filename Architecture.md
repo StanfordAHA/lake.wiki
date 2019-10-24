@@ -18,49 +18,49 @@ Top level arch will be here
 * num_banks - number of memory banks  
 
 ### Aggregator  
-Description: Groups input words together and outputs a group of words that are the SRAM width to store at an address in SRAM  
-Operation:  SIPO  
-Parameters:  
+**Description:** Groups input words together and outputs a group of words that are the SRAM width to store at an address in SRAM  
+**Operation:**  SIPO  
+**Parameters:**  
 * clk
 * word_width
 * memory_width   
 
-Inputs:  
+**Inputs:**  
 * input_pixels - word bits  
 
-Outputs:  
+**Outputs:**  
 * aggregated_output - array of memory_width / word_width words to store at an address in SRAM  
 
-Algorithms:  N/A  
-Current Limitations:  
+**Algorithms:**  N/A  
+**Current Limitations:**  
 * memory_width should be divisible by word_width  
 
 ### Transpose Buffer  
-Description: Organizes rows of pixels stored in addresses of SRAM into columns that can be output to registers in the interconnect.  
-Operation:  PISO, using a double buffer to simultaneously store words from SRAM while outputting columns to interconnect shift registers    
-Parameters:  
+**Description:** Organizes rows of pixels stored in addresses of SRAM into columns that can be output to registers in the interconnect.  
+**Operation:**  PISO, using a double buffer to simultaneously store words from SRAM while outputting columns to interconnect shift registers    
+**Parameters:**  
 * clk
 * rst
 * word_width
 * memory_width
 * interconnect_out   
 
-Inputs:  
+**Inputs:**  
 * sram_input - data read from an address in SRAM
 * valid_input - vector as long as sram_input indicating which words in sram_input need to be stored currently in the transpose buffer  
 
-Outputs:  
+**Outputs:**  
 * valid_col_pixels - column of pixels to interconnect shift registers  
 * read_valid - output data is valid  
 * stencil_valid - entire stencil is valid  
 
-Algorithms: N/A  
-Current Limitations:  
+**Algorithms:** N/A  
+**Current Limitations:**  
 
 ### Reorder Buffer (Aggregator)  
-Description: Implements mapping algorithm given input address pattern and input word data to which aggregator the word should be passed to, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input and output access patterns.  
-Operation:     
-Parameters:  
+**Description:** Implements mapping algorithm given input address pattern and input word data to which aggregator the word should be passed to, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input and output access patterns.  
+**Operation:**     
+**Parameters:**  
 * clk  
 * rst  
 * word_width  
@@ -69,27 +69,27 @@ Parameters:
 * num_ports  
 * interconnect_in  
 
-Inputs:
+**Inputs:**
 * in_word_data  
 * num_aggregators  
 * input address access pattern  
 * output address access pattern: range, stride, starting addr  
 
-Outputs:  
+**Outputs:**  
 * out_word_data determined to be next in "optimal" order for aggregator  
 * agg_index - which aggregator to store word_data in  
 * word_index - what order to store word in one SRAM address (what index of aggregator output should this word be at to be properly stored in the optimal ordering in SRAM)
 
-Algorithms:  
+**Algorithms:**  
 Current Limitations:  
 Related Literature:  
 * https://ieeexplore.ieee.org/document/7827608  
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
 ### Reorder Buffer (Transpose Buffer)  
-Description: Implements mapping algorithm given output access pattern to which address from SRAM to read from and which transpose buffer data consisting of (memory_width / word_width) words to input this data from SRAM to.
-Operation:  
-Parameters:  
+**Description:** Implements mapping algorithm given output access pattern to which address from SRAM to read from and which transpose buffer data consisting of (memory_width / word_width) words to input this data from SRAM to.
+**Operation:**  
+**Parameters:**  
 * clk  
 * rst  
 * word_width  
@@ -97,42 +97,42 @@ Parameters:
 * num_banks  
 * num_ports  
 
-Inputs:  
+**Inputs:**  
 * num_transpose_bufs  
 * output address access pattern: range, stride, starting addr  
 
-Outputs:  
+**Outputs:**  
 * data_out from SRAM read at an address determined in this module  
 * tb_index - which transpose buffer to store data_out in  
-Algorithms:  
-Current Limitations:  
-Related Literature:  
+**Algorithms:**  
+**Current Limitations:**  
+**Related Literature:**  
 * https://ieeexplore.ieee.org/document/7827608  
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
 ### Memory Storage Wrapper  
-Description:  
-Operation:  
-Parameters:  
-Inputs:  
-Outputs:  
-Algorithms:  
-Current Limitations:  
+**Description:**  
+**Operation:**  
+**Parameters:**  
+**Inputs:**  
+**Outputs:**  
+**Algorithms:**  
+**Current Limitations:**  
 
 ### Mapping Table  
-Description:  
-Operation:  
-Parameters:  
-Inputs:  
-Outputs:  
-Algorithms:  
-Current Limitations:  
+**Description:**  
+**Operation:**  
+**Parameters:**  
+**Inputs:**  
+**Outputs:**  
+**Algorithms:**  
+**Current Limitations:**  
 
 ### Addressing Logic  
-Description:  
-Operation:  
-Parameters:  
-Inputs:  
-Outputs:  
-Algorithms:  
-Current Limitations:  
+**Description:**  
+**Operation:**  
+**Parameters:**  
+**Inputs:**  
+**Outputs:**  
+**Algorithms:**  
+**Current Limitations:**  
