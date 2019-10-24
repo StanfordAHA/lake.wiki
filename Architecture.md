@@ -2,19 +2,17 @@
 
 _in process of being edited_
 
-### Description of Parameters  
-* clk - system clock  
-* rst - asynchronous system reset  
-* word_width - number of bits in a word  
+### Description of Top-level Parameters  
+* data_width - number of bits in a word  
 * memory_width - number of bits that can be stored at an address in SRAM  
-* num_ports - number of physical ports  
-* num_words - total number of words  
-* partial_write - boolean indicating if partial write is supported (full memory_width does not have to be written in each address)    
-* iterator_support - maximum number of range/stride loops supported  
-* interconnect_in - data from interconnect registers  
-* interconnect_out - data to interconnect registers    
+* memory_depth - depth of memory macro
+* num_ports - number of ports on the memory macro (single, two, dual 
+* partial_write - indicates if partial write is supported (full memory_width does not have to be written in each address)    
 * num_banks - number of memory banks  
-* iterator_support - maximum number of nested loops supported for access pattern (to generate addresses)  
+
+* iterator_support - maximum number of range/stride loops supported  
+* interconnect_in - number of input ports from the interconnect  
+* interconnect_out - number of output ports to interconnect   
 
 ### Aggregator  
 **Description:** Groups input words together and outputs a group of words that are the SRAM width (memory_width / word_width) to store at an address in SRAM  
@@ -28,7 +26,8 @@ _in process of being edited_
 * input_pixels - word bits  
 
 **Outputs:**  
-* aggregated_output - array of (memory_width / word_width) words to store at an address in SRAM  
+* aggregated_output - array of (memory_width / word_width) words to store at an address in SRAM 
+* full - word is full 
 
 **Algorithms:**  N/A  
 **Current Limitations:**  
@@ -57,21 +56,22 @@ _in process of being edited_
 **Current Limitations:**  
 
 ### Input Reorder Buffer (Aggregator Allocation)  
-**Description:** Implements mapping algorithm given input address and input word data to which aggregator the word should be passed to, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input address and output access pattern.  
-**Operation:**     
+**Description:** Implements mapping algorithm given input address and input word data to which aggregator the word should be passed, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input address and output access pattern.  
+**Operation:**   
+Effectively implements a configurable switching network with limited access-aware buffering  
 **Parameters:**  
-* clk  
-* rst  
-* word_width  
+* data_width  
 * memory_width  
 * num_banks  
 * num_ports  
 * interconnect_in  
 * partial_write  
+* num_aggregators  
 
 **Inputs:**
+* clk  
+* rst  
 * in_word_data  
-* num_aggregators  
 * input address
 * output access pattern: range, stride, starting addr  
 
