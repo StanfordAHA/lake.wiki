@@ -110,7 +110,7 @@ _in process of being edited_
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
 ### Memory Storage Wrapper  
-**Description:**  
+**Description:** Similar to algorithmic memory   
 **Operation:**  
 **Parameters:**  
 **Inputs:**  
@@ -122,15 +122,17 @@ _in process of being edited_
 * http://fpgacpu.ca/multiport/  
 
 ### Mapping Table  
-**Description:**  
-**Operation:**  
+**Description:** Additional memory modules (likely same size as memory depth) are used to keep track of data written in the case of a write conflict. This mapping table records where data in an address has actually been stored and maps the intended address to the actual address for future reads. Note that there is a linear relationship between the number of memory modules and number of write ports. Other implementations using some sort of mapping table have also been discussed.  
+**Operation:**  Literature review has several different possibilities for implementation of mapping table. - To be decided  
 **Parameters:**  
 **Inputs:**  
 **Outputs:**  
-**Algorithms:**  
+**Algorithms:** Literature review has several different possibilities for implementation of mapping table. - To be decided   
 **Current Limitations:**  
+**Related Literature:**  
 * https://patentimages.storage.googleapis.com/d0/4d/05/079d66ba234a10/US8266408.pdf  
 * http://fpgacpu.ca/multiport/  
+* https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8741927  
 
 ### Addressing Logic  
 **Description:**  
