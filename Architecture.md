@@ -18,7 +18,7 @@ Top level arch will be here
 * num_banks - number of memory banks  
 
 ### Aggregator  
-Description: Groups input words together and outputs a group of words that are the SRAM width to store at an address in SRAM
+Description: Groups input words together and outputs a group of words that are the SRAM width to store at an address in SRAM  
 Operation:  SIPO  
 Parameters:  
 * clk
