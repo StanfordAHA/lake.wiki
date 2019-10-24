@@ -56,7 +56,7 @@ _in process of being edited_
 **Current Limitations:**  
 
 ### Input Reorder Buffer (Aggregator Allocation)  
-**Description:** Implements mapping algorithm given input address and input word data to which aggregator the word should be passed to, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input address and output access pattern.
+**Description:** Implements mapping algorithm given input address and input word data to which aggregator the word should be passed to, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input address and output access pattern.  
 **Operation:**     
 **Parameters:**  
 * clk  
