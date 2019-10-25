@@ -2,7 +2,7 @@
 
 _in process of being edited_
 
-### Description of Top-level Parameters  
+### Top-level Parameters  
 * data_width - number of bits in a word  
 * memory_width - number of bits that can be stored at an address in SRAM  
 * memory_depth - depth of memory macro
@@ -13,7 +13,7 @@ _in process of being edited_
 * iterator_support - maximum number of range/stride loops supported  
 * interconnect_in - number of input ports from the interconnect  
 * interconnect_out - number of output ports to interconnect   
-
+***
 ### Aggregator  
 **Description:** Groups input words together and outputs a group of words that are the SRAM width (memory_width / word_width) to store at an address in SRAM  
 **Operation:**  SIPO  
@@ -32,7 +32,7 @@ _in process of being edited_
 **Algorithms:**  N/A  
 **Current Limitations:**  
 * memory_width should be divisible by word_width  
-
+***
 ### Transpose Buffer  
 **Description:** Organizes rows of pixels stored in addresses of SRAM into columns that can be output to registers in the interconnect.  
 **Operation:**  PISO, using a double buffer to simultaneously store words from SRAM while outputting columns to interconnect shift registers    
@@ -55,6 +55,7 @@ _in process of being edited_
 **Algorithms:** N/A  
 **Current Limitations:**  
 
+***
 ### Input Reorder Buffer (Aggregator Allocation)  
 **Description:** Implements mapping algorithm given input address and input word data to which aggregator the word should be passed, and what order within one output of the aggregator this word should be stored in. Essentially, this reorder buffer determines at what address in the SRAM and what order within all the words stored at that address the current input word should be stored at given the input address and output access pattern.  
 **Operation:**   
@@ -88,6 +89,7 @@ Effectively implements a configurable switching network with limited access-awar
 * https://ieeexplore.ieee.org/document/7827608  
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
+***
 ### Output Reorder Buffer (Transpose Buffer Allocation)  
 **Description:** Implements mapping algorithm given output access pattern to which address from SRAM to read from and which transpose buffer data consisting of (memory_width / word_width) words to input this data from SRAM to.  
 **Operation:**  
@@ -117,6 +119,7 @@ Effectively implements a configurable switching network with limited access-awar
 * https://ieeexplore.ieee.org/document/7827608  
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6732285  
 
+***
 ### Memory Storage Wrapper / Mapping Table  
 **Description:** Memory storage wrapper is similar to algorithmic memory and includes mapping table. Wrapper is the RTL that supports virtual ports for underlying physical memory.  
 Additional memory modules (likely same size as memory depth) can be used to keep track of data written in the case of a write conflict. This mapping table records where data in an address has actually been stored and maps the intended address to the actual address for future reads. Note that there is a linear relationship between the number of memory modules and number of write ports. Other implementations using some sort of mapping table have also been discussed.  
@@ -152,6 +155,7 @@ Mapping Table:
 * http://fpgacpu.ca/multiport/  
 * https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=8741927  
 
+***
 ### Addressing Logic  
 **Description:** Generates address from access pattern.  
 **Operation:** Loop through range and stride to find offsets to add to start addresses to get SRAM addresses.  
