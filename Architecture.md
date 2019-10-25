@@ -1,6 +1,4 @@
-# Lake Hardware Architecture
-
-_in process of being edited_
+# Lake Hardware Architecture  
 
 ### Contents
 * [Top-level Parameters](#top-level-parameters)
