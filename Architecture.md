@@ -4,7 +4,12 @@ _in process of being edited_
 
 ### Contents
 * [Top-level Parameters](#top-level-parameters)
-
+* [Aggregator](#aggregator)
+* [Transpose Buffer](#transpose-buffer)
+* [Input Reorder Buffer](#input-reorder-buffer-aggregator-allocation)
+* [Output Reorder Buffer](#output-reorder-buffer-transpose-buffer-allocation)
+* [Memory Storage Wrapper](#memory-storage-wrapper--mapping-table)
+* [Addressing Logic](#addressing-logic)
 
 ***
 ### Top-level Parameters  
@@ -37,6 +42,7 @@ _in process of being edited_
 **Algorithms:**  N/A  
 **Current Limitations:**  
 * memory_width should be divisible by word_width  
+
 ***
 ### Transpose Buffer  
 **Description:** Organizes rows of pixels stored in addresses of SRAM into columns that can be output to registers in the interconnect.  
