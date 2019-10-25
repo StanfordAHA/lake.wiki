@@ -1,4 +1,4 @@
-## Overall Architecture
+# Lake Hardware Architecture
 
 _in process of being edited_
 
