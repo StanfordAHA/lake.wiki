@@ -3,7 +3,7 @@
 _in process of being edited_
 
 ### Contents
-* [Top-level Parameters](https://github.com/StanfordAHA/lake/wiki/Architecture#top-level-parameters)
+* [Top-level Parameters](#top-level-parameters)
 
 
 ***
