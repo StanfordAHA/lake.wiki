@@ -48,7 +48,7 @@ _in process of being edited_
 * valid_input - vector the same length as sram_input indicating which words in sram_input need to be stored currently in the transpose buffer  
 
 **Outputs:**  
-* valid_col_pixels - column of pixels to interconnect shift registers  
+* valid_col_pixels - column of pixels to interconnect output ports 
 * read_valid - output data is valid  
 * stencil_valid - entire stencil is valid  
 
@@ -73,7 +73,7 @@ Effectively implements a configurable switching network with limited access-awar
 * rst  
 * in_word_data  
 * input address
-* output access pattern: range, stride, starting addr  
+* output access pattern: range, stride, starting address
 
 **Outputs:**  
 * out_word_data determined to be next in "optimal" order for aggregator  
@@ -92,8 +92,7 @@ Effectively implements a configurable switching network with limited access-awar
 **Description:** Implements mapping algorithm given output access pattern to which address from SRAM to read from and which transpose buffer data consisting of (memory_width / word_width) words to input this data from SRAM to.  
 **Operation:**  
 **Parameters:**  
-* clk  
-* rst  
+
 * word_width  
 * memory_width  
 * num_banks  
@@ -101,6 +100,8 @@ Effectively implements a configurable switching network with limited access-awar
 * partial_write  
 
 **Inputs:**  
+* clk  
+* rst  
 * num_transpose_bufs  
 * output access pattern: range, stride, starting addr  
 
@@ -121,19 +122,19 @@ Effectively implements a configurable switching network with limited access-awar
 Additional memory modules (likely same size as memory depth) can be used to keep track of data written in the case of a write conflict. This mapping table records where data in an address has actually been stored and maps the intended address to the actual address for future reads. Note that there is a linear relationship between the number of memory modules and number of write ports. Other implementations using some sort of mapping table have also been discussed.  
 **Operation:** Literature review has several different possibilities for implementation. - To be decided  
 **Parameters:**  
-* clk  
-* rst  
 * num_ports  
 * memory_width  
 * num_banks  
 
 **Inputs:**  
+* clk  
+* rst  
 * Read/Write signal  
 * Data to be written if Write  
 * Address to read from / write to  
 
 **Outputs:**  
-* no explicit outputs  
+* output data from SRAM 
 
 **Modified structures:**  
 * if conflict, mapping table includes where write data has been stored so that when there is a read to the original address, the correct data is read  
