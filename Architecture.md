@@ -2,6 +2,11 @@
 
 _in process of being edited_
 
+### Contents
+* []
+
+
+***
 ### Top-level Parameters  
 * data_width - number of bits in a word  
 * memory_width - number of bits that can be stored at an address in SRAM  
